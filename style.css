@@ -1,0 +1,128 @@
+/* Page & layout */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #eaf7f0; /* pale mint background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card (the dark panel) */
+#main {
+  width: 460px;
+  max-width: calc(100% - 40px);
+  background: #0f1b24; /* deep navy */
+  padding: 36px;
+  border-radius: 14px;
+  color: #e6f3f0;
+  box-shadow: 0 10px 30px rgba(2,6,10,0.45), 0 0 0 6px rgba(255,255,255,0.06);
+  text-align: left;
+}
+
+/* Title & subtitle */
+.title {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+}
+.msg {
+  margin: 0 0 18px;
+  color: #9fb3b0;
+  font-size: 14px;
+}
+
+/* Generate button */
+#gpass{
+  display: inline-block;
+  background: #18b76a; /* vivid green */
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24,183,106,0.18);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  margin-top: 20px;   /* reduced from 35px */
+  margin-bottom: 12px;
+}
+#gpass:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(24,183,106,0.22); }
+
+/* Separator */
+hr {
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.03);
+  margin: 24px 0;
+}
+
+/* Password boxes layout */
+.passwords{
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px; /* reduced from 30px to bring boxes up */
+}
+
+/* Individual password box */
+.one {
+  width: 220px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #12202a; /* dark box */
+  color: #39e37a; /* bright green text */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.15);
+  word-break: break-all;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 520px){
+  #main { padding: 26px; }
+  .title { font-size: 22px; }
+  .one { width: 100%; }
+}
+
+.one {
+  cursor: pointer;
+  position: relative;
+  transition: background-color 150ms ease;
+}
+
+.one:focus {
+  outline: 3px solid rgba(24,183,106,0.15);
+  outline-offset: 4px;
+}
+
+.one::after {
+  content: "Copied!";
+  position: absolute;
+  top: -34px;
+  right: 8px;
+  background: rgba(255,255,255,0.08);
+  color: #eafff0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: all 150ms ease;
+  pointer-events: none;
+}
+
+.one.copied::after {
+  opacity: 1;
+  transform: translateY(0);
+}
